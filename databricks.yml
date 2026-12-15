@@ -1,0 +1,31 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundles)
+# Defines this project's jobs as code. Docs: https://docs.databricks.com/dev-tools/bundles/
+#
+# The workspace host is NOT hard-coded: it comes from your CLI profile (local)
+# or from the DATABRICKS_HOST variable (GitHub Actions).
+
+bundle:
+  name: enterprise-lakehouse
+
+variables:
+  catalog:
+    description: Unity Catalog catalog used by the project
+    default: enterprise_lake
+  service_principal_id:
+    description: Application ID of the service principal that runs production jobs
+    default: ""
+
+include:
+  - resources/*.yml
+
+targets:
+  # Personal sandbox: resources are prefixed with "[dev <user>]" and schedules are paused.
+  dev:
+    mode: development
+    default: true
+
+  # Deployed only by GitHub Actions (CD) and executed as the service principal.
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: ${var.service_principal_id}
