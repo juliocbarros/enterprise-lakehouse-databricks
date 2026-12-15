@@ -1,0 +1,292 @@
+{
+ "tables": [
+  {
+   "schema": "Application",
+   "table": "Cities",
+   "rows": 25,
+   "file": "application/Cities/Cities.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "Cities_Archive",
+   "rows": 25,
+   "file": "application/Cities_Archive/Cities_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "Countries",
+   "rows": 25,
+   "file": "application/Countries/Countries.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "Countries_Archive",
+   "rows": 25,
+   "file": "application/Countries_Archive/Countries_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "DeliveryMethods",
+   "rows": 10,
+   "file": "application/DeliveryMethods/DeliveryMethods.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "DeliveryMethods_Archive",
+   "rows": 1,
+   "file": "application/DeliveryMethods_Archive/DeliveryMethods_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "PaymentMethods",
+   "rows": 4,
+   "file": "application/PaymentMethods/PaymentMethods.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "PaymentMethods_Archive",
+   "rows": 1,
+   "file": "application/PaymentMethods_Archive/PaymentMethods_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "People",
+   "rows": 25,
+   "file": "application/People/People.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "People_Archive",
+   "rows": 38,
+   "file": "application/People_Archive/People_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "StateProvinces",
+   "rows": 25,
+   "file": "application/StateProvinces/StateProvinces.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "StateProvinces_Archive",
+   "rows": 25,
+   "file": "application/StateProvinces_Archive/StateProvinces_Archive.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "SystemParameters",
+   "rows": 1,
+   "file": "application/SystemParameters/SystemParameters.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "TransactionTypes",
+   "rows": 13,
+   "file": "application/TransactionTypes/TransactionTypes.parquet"
+  },
+  {
+   "schema": "Application",
+   "table": "TransactionTypes_Archive",
+   "rows": 1,
+   "file": "application/TransactionTypes_Archive/TransactionTypes_Archive.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "PurchaseOrderLines",
+   "rows": 25,
+   "file": "purchasing/PurchaseOrderLines/PurchaseOrderLines.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "PurchaseOrders",
+   "rows": 25,
+   "file": "purchasing/PurchaseOrders/PurchaseOrders.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "SupplierCategories",
+   "rows": 9,
+   "file": "purchasing/SupplierCategories/SupplierCategories.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "SupplierCategories_Archive",
+   "rows": 1,
+   "file": "purchasing/SupplierCategories_Archive/SupplierCategories_Archive.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "Suppliers",
+   "rows": 13,
+   "file": "purchasing/Suppliers/Suppliers.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "Suppliers_Archive",
+   "rows": 13,
+   "file": "purchasing/Suppliers_Archive/Suppliers_Archive.parquet"
+  },
+  {
+   "schema": "Purchasing",
+   "table": "SupplierTransactions",
+   "rows": 25,
+   "file": "purchasing/SupplierTransactions/SupplierTransactions.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "BuyingGroups",
+   "rows": 2,
+   "file": "sales/BuyingGroups/BuyingGroups.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "BuyingGroups_Archive",
+   "rows": 0,
+   "file": "sales/BuyingGroups_Archive/BuyingGroups_Archive.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "CustomerCategories",
+   "rows": 8,
+   "file": "sales/CustomerCategories/CustomerCategories.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "CustomerCategories_Archive",
+   "rows": 1,
+   "file": "sales/CustomerCategories_Archive/CustomerCategories_Archive.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "Customers",
+   "rows": 25,
+   "file": "sales/Customers/Customers.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "Customers_Archive",
+   "rows": 25,
+   "file": "sales/Customers_Archive/Customers_Archive.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "CustomerTransactions",
+   "rows": 25,
+   "file": "sales/CustomerTransactions/CustomerTransactions.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "InvoiceLines",
+   "rows": 25,
+   "file": "sales/InvoiceLines/InvoiceLines.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "Invoices",
+   "rows": 25,
+   "file": "sales/Invoices/Invoices.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "OrderLines",
+   "rows": 25,
+   "file": "sales/OrderLines/OrderLines.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "Orders",
+   "rows": 25,
+   "file": "sales/Orders/Orders.parquet"
+  },
+  {
+   "schema": "Sales",
+   "table": "SpecialDeals",
+   "rows": 2,
+   "file": "sales/SpecialDeals/SpecialDeals.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "ColdRoomTemperatures",
+   "rows": 4,
+   "file": "warehouse/ColdRoomTemperatures/ColdRoomTemperatures.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "ColdRoomTemperatures_Archive",
+   "rows": 25,
+   "file": "warehouse/ColdRoomTemperatures_Archive/ColdRoomTemperatures_Archive.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "Colors",
+   "rows": 25,
+   "file": "warehouse/Colors/Colors.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "Colors_Archive",
+   "rows": 1,
+   "file": "warehouse/Colors_Archive/Colors_Archive.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "PackageTypes",
+   "rows": 14,
+   "file": "warehouse/PackageTypes/PackageTypes.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "PackageTypes_Archive",
+   "rows": 0,
+   "file": "warehouse/PackageTypes_Archive/PackageTypes_Archive.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockGroups",
+   "rows": 10,
+   "file": "warehouse/StockGroups/StockGroups.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockGroups_Archive",
+   "rows": 1,
+   "file": "warehouse/StockGroups_Archive/StockGroups_Archive.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockItemHoldings",
+   "rows": 25,
+   "file": "warehouse/StockItemHoldings/StockItemHoldings.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockItems",
+   "rows": 25,
+   "file": "warehouse/StockItems/StockItems.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockItems_Archive",
+   "rows": 25,
+   "file": "warehouse/StockItems_Archive/StockItems_Archive.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockItemStockGroups",
+   "rows": 25,
+   "file": "warehouse/StockItemStockGroups/StockItemStockGroups.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "StockItemTransactions",
+   "rows": 25,
+   "file": "warehouse/StockItemTransactions/StockItemTransactions.parquet"
+  },
+  {
+   "schema": "Warehouse",
+   "table": "VehicleTemperatures",
+   "rows": 25,
+   "file": "warehouse/VehicleTemperatures/VehicleTemperatures.parquet"
+  }
+ ]
+}

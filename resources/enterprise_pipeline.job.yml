@@ -1,0 +1,39 @@
+# Orchestration job: Bronze snapshot load → Bronze reconciliation → Silver build.
+# The finance layer and Gold tasks are added in the next milestones.
+# No cluster is declared, so tasks run on serverless compute (the only option on Free Edition).
+
+resources:
+  jobs:
+    enterprise_pipeline:
+      name: enterprise-lakehouse-pipeline
+      description: Medallion pipeline for Wide World Importers, from operations to the general ledger.
+      max_concurrent_runs: 1
+
+      tags:
+        project: enterprise-lakehouse
+        source: wwi
+
+      tasks:
+        - task_key: bronze_load
+          notebook_task:
+            notebook_path: ../src/bronze/01_load_bronze_snapshot.py
+            base_parameters:
+              catalog: ${var.catalog}
+              tables: ALL
+
+        - task_key: bronze_validation
+          depends_on:
+            - task_key: bronze_load
+          notebook_task:
+            notebook_path: ../src/bronze/02_validate_bronze.py
+            base_parameters:
+              catalog: ${var.catalog}
+
+        - task_key: silver_build
+          depends_on:
+            - task_key: bronze_validation
+          notebook_task:
+            notebook_path: ../src/silver/01_build_silver.py
+            base_parameters:
+              catalog: ${var.catalog}
+              tables: ALL
