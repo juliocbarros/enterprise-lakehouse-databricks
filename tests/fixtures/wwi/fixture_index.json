@@ -171,19 +171,19 @@
   {
    "schema": "Sales",
    "table": "CustomerTransactions",
-   "rows": 25,
+   "rows": 72,
    "file": "sales/CustomerTransactions/CustomerTransactions.parquet"
   },
   {
    "schema": "Sales",
    "table": "InvoiceLines",
-   "rows": 25,
+   "rows": 130,
    "file": "sales/InvoiceLines/InvoiceLines.parquet"
   },
   {
    "schema": "Sales",
    "table": "Invoices",
-   "rows": 25,
+   "rows": 57,
    "file": "sales/Invoices/Invoices.parquet"
   },
   {
@@ -261,7 +261,7 @@
   {
    "schema": "Warehouse",
    "table": "StockItems",
-   "rows": 25,
+   "rows": 112,
    "file": "warehouse/StockItems/StockItems.parquet"
   },
   {
