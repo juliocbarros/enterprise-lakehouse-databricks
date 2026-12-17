@@ -1,5 +1,5 @@
-# Orchestration job: Bronze snapshot load → Bronze reconciliation → Silver build.
-# The finance layer and Gold tasks are added in the next milestones.
+# Orchestration job: Bronze snapshot load → Bronze reconciliation → Silver build → finance layer (general ledger).
+# Gold is added in the next milestone.
 # No cluster is declared, so tasks run on serverless compute (the only option on Free Edition).
 
 resources:
@@ -37,3 +37,11 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               tables: ALL
+
+        - task_key: finance_build
+          depends_on:
+            - task_key: silver_build
+          notebook_task:
+            notebook_path: ../src/finance/01_build_finance.py
+            base_parameters:
+              catalog: ${var.catalog}

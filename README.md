@@ -5,8 +5,9 @@ inventory, HR) and builds, on top of them, the **accounting**: a double-entry ge
 that reconcile to the source, budget vs actual, receivables and payables aging. Built with the **Medallion
 Architecture** on **Databricks** with **Unity Catalog**, **Delta Lake** and **PySpark**, deployed as code.
 
-> 🚧 **Status — milestone 1 of 4 complete:** extraction, Bronze and Silver for all 48 source tables, with quality
-> gates and CI/CD. Next: the finance layer (general ledger). See the [roadmap](#roadmap).
+> 🚧 **Status — milestone 2 of 4 complete:** extraction, Bronze and Silver for all 48 source tables, and a
+> double-entry general ledger built from operations (414k journal lines, every control green). Next: Gold financial
+> statements and star schemas. See the [roadmap](#roadmap).
 
 ---
 
@@ -44,8 +45,28 @@ flowchart LR
 | Landing | `enterprise_lake.landing.raw_files` | Extract as delivered: Parquet + manifest | ✅ |
 | Bronze  | `enterprise_lake.bronze`          | Source snapshot + lineage; reconciled with the manifest | ✅ |
 | Silver  | `enterprise_lake.silver`          | snake_case names, typed, deduplicated, personal data masked, history versions | ✅ |
-| Finance | `enterprise_lake.finance`         | Generated sub-ledgers and the general ledger ([design](docs/finance_layer_design.md)) | 🔜 |
+| Finance | `enterprise_lake.finance`         | Generated sub-ledgers, general ledger, trial balance, budget ([design](docs/finance_layer_design.md)) | ✅ |
 | Gold    | `enterprise_lake.gold`            | Star schemas and financial statements | 🔜 |
+
+## The finance layer
+
+WWI records operations; the finance layer turns every business event into accounting, the way an ERP posts to the
+general ledger. Real data is used wherever it exists (invoices, customer payments, standard costs, suppliers,
+payment terms, employees and commission rates); everything else is an explicit assumption in
+[`finance_assumptions.py`](src/common/finance_assumptions.py), published as `finance.assumption`.
+
+| | Source | How |
+|---|---|---|
+| Sales, AR, cost of sales | WWI invoices and customer payments | Posted as-is; standard cost from the source |
+| Purchasing and AP | Generated | Replenishment proportional to sales (ADR-002), billed and paid on supplier terms |
+| Payroll | WWI employees + generated staff | Salaries by title, commissions on each salesperson's sales, staff sized from volume |
+| Operating expenses | Generated | Drivers per invoice, % of revenue or fixed, billed to WWI service suppliers |
+| PP&E, taxes, dividends | Generated | Depreciation schedule, sales tax settlement, 21% income tax, 60% payout |
+| Budget | Derived | Prior-year actual × growth target |
+
+Results on the full data (FY2015): net revenue **$54.0M**, gross margin **49.9%**, operating margin **14.0%**, net
+income **$6.0M**. Every journal balances, the trial balance is zero in all 41 months, and the ledger reconciles to
+the source: **AR = $267,011.44** of open WWI invoices, inventory = stock × standard cost, revenue = invoice lines.
 
 ## Tech stack
 
@@ -58,12 +79,13 @@ Spark SQL · Declarative Automation Bundles · GitHub Actions
 ├── databricks.yml        # Bundle definition (jobs as code)
 ├── resources/            # Orchestration job
 ├── src/
-│   ├── common/           # Config, quality rules, Silver framework and generated specs (pure Python, unit tested)
+│   ├── common/           # Config, quality rules, Silver framework, specs, finance assumptions and controls
 │   ├── 00_setup/         # Catalog, schemas, volume, grants
 │   ├── bronze/           # Snapshot load + reconciliation gate
-│   └── silver/           # Metadata-driven Silver build
+│   ├── silver/           # Metadata-driven Silver build
+│   └── finance/          # 18 SQL models: sub-ledgers → general ledger → trial balance, budget + controls
 ├── scripts/              # SQL Server extraction, upload, spec and docs generators
-├── tests/                # Unit tests + end-to-end Spark test on slices of the real data
+├── tests/                # Unit tests + end-to-end Spark tests (Bronze → Silver → finance) on slices of the real data
 ├── docs/                 # Decisions (ADRs), finance design, data model, source manifest
 └── .github/workflows/    # CI / CD
 ```
@@ -77,6 +99,7 @@ Full records in [`docs/decisions.md`](docs/decisions.md).
 - **ADR-003** · Temporal history tables as `*_history` Silver tables; zero-duration versions removed and counted
 - **ADR-004** · Silver contract generated from database metadata; drop and masking decisions reviewed in code
 - **ADR-005** · CI/CD with bundles and a least-privilege service principal
+- **ADR-006** · Finance layer as SQL models driven by an assumptions module, gated by accounting controls
 
 ## Data quality
 
@@ -89,7 +112,8 @@ Highlights that shaped the design:
 - Purchases are 6× sales in the source (139M units bought vs 9M sold) → ADR-002.
 
 Every run checks: Bronze = `COUNT(*)` in SQL Server for all 48 tables and the files are byte-identical to the
-extract; Silver conserves every row (`bronze = silver + quarantine + duplicates`).
+extract; Silver conserves every row (`bronze = silver + quarantine + duplicates`); the finance layer passes its
+accounting controls (balanced journals, zero trial balance, no negative cash or stock, GL = sub-ledgers).
 
 ## How to run
 
@@ -103,7 +127,7 @@ Locally: `pip install ruff pytest pyspark==3.5.3` (Java 17), then `ruff check . 
 ## Roadmap
 
 - [x] **1 · Foundation:** extraction with manifest, Bronze snapshot + reconciliation, Silver for 48 tables, CI/CD
-- [ ] **2 · Finance layer:** replenishment, payroll, operating expenses, budget, posting rules → general ledger
+- [x] **2 · Finance layer:** replenishment, payroll, operating expenses, PP&E, taxes, budget, posting rules → general ledger
 - [ ] **3 · Gold:** P&L, balance sheet, cash flow, AR/AP aging, sales, inventory and HR star schemas
 - [ ] **4 · Dashboards:** CFO and operations views; budget vs actual
 
@@ -111,7 +135,8 @@ Locally: `pip install ruff pytest pyspark==3.5.3` (Java 17), then `ruff check . 
 
 [WideWorldImporters](https://learn.microsoft.com/en-us/sql/samples/wide-world-importers-what-is) sample database
 by Microsoft (MIT license). All data is fictitious; contact and banking details are masked in Silver to demonstrate
-good practice.
+good practice. Finance figures that are not in the source (purchasing, payroll, expenses, taxes) are generated from
+documented assumptions and flagged `is_generated`.
 
 ## Author
 

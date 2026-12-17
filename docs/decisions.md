@@ -117,3 +117,34 @@ interesting decisions (what to drop, what to mask) need review.
 - ✅ Production runs are reproducible and auditable.
 - ⚠️ Tables are owned by the service principal: analysts get read access through
   [`02_grant_read_access.sql`](../src/00_setup/02_grant_read_access.sql).
+
+---
+
+## ADR-006 · The finance layer is SQL models driven by an explicit assumptions module, gated by accounting controls
+
+**Status:** Accepted
+
+**Context**
+WWI has no general ledger, payroll, operating expenses or budget. They have to be generated, and generated data in
+a portfolio is only credible if a reviewer can see **which numbers are real, which are assumed, and that the books
+balance**. Candidates: a Python generator writing tables, or SQL models over Silver.
+
+**Decision**
+- Every finance table is one `SELECT` in `src/finance/sql/` (numbered in build order), rendered with parameters and
+  reference tables from [`finance_assumptions.py`](../src/common/finance_assumptions.py). Nothing is hard-coded in
+  SQL; the assumptions are also published as `finance.assumption`.
+- Variation is deterministic: `xxhash64(seed, keys)` instead of random numbers, so two runs produce identical books.
+- Postings follow numbered rules (P0–P17 in [`finance_layer_design.md`](finance_layer_design.md)); every journal line
+  keeps its `source` and `document_id`.
+- After the build, controls run and fail the job: balanced journals, trial balance zero every month, no negative cash
+  or stock, and four reconciliations — revenue to invoice lines, AR to WWI open balances, inventory to stock × standard
+  cost, AP to unpaid bills. Results are appended to `finance.control_result`.
+
+**Consequences**
+- ✅ The ledger is reviewable like dbt models: each table is readable SQL, each figure traces to a source row or an
+  assumption, and calibration (margins, cost structure) is a change to one Python file.
+- ✅ The same SQL runs on Databricks and in local Spark tests (fixtures in CI, full extract before each release).
+- ⚠️ Two controls only hold on the full extract (AR needs every customer payment; the fixture company cannot pay a
+  full-size cost base) and are skipped in the fixture test, documented in the test.
+- ⚠️ Generated figures are plausible, not real: the README and design document label them as assumptions.
+
